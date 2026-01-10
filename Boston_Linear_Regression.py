@@ -7,6 +7,33 @@ import pandas as pd
 BosData=pd.read_csv('BostonHousing.csv')
 X=BosData.iloc[:,0:11]
 y=BosData.iloc[:,13]
+ # MEDV: Median value of owner-occupied homes in $1000s
+
+
+# Boston Housing Dataset is a derived from information collected by 
+# the US Census Service concerning housing in the area of Boston MA.
+
+
+# The 11 regressors/ features are
+# CRIM: Per capita crime rate by town
+# ZN: Proportion of residential land zoned for lots over 25,000 sq. ft
+# INDUS: Proportion of non-retail business acres per town
+# CHAS: Charles River dummy variable (= 1 if tract bounds river; 0 otherwise)
+# NOX: Nitric oxide concentration (parts per 10 million)
+# RM: Average number of rooms per dwelling
+# AGE: Proportion of owner-occupied units built prior to 1940
+# DIS: Weighted distances to five Boston employment centers
+# RAD: Index of accessibility to radial highways
+# TAX: Full-value property tax rate per $10,000
+# PTRATIO: Pupil-teacher ratio by town
+
+
+# The response/ target variable is
+# MEDV: Median value of owner-occupied homes in $1000s
+
+
+
+
 Xtrain,Xtest,ytrain,ytest=\
 train_test_split(X,y,test_size=0.2,random_state=5)
 reg=LinearRegression()

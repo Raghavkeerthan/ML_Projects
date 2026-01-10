@@ -12,7 +12,6 @@ from sklearn.metrics import ConfusionMatrixDisplay
 import matplotlib.pyplot as plt
 
 bcancer = datasets.load_breast_cancer()
-
 #Breast Cancer Wisconsin (Diagnostic) Data Set
 #Classes = 20
 #Samples per class = 212(M),357(B)
@@ -46,11 +45,17 @@ Xtrain,Xtest,ytrain,ytest = train_test_split(X,y,test_size = 0.2,random_state=11
 oh = OneHotEncoder()
 ytrain = oh.fit_transform(ytrain).toarray()
 
-
-
-
-
-
+model= Sequential()
+model.add(Dense(64,input_shape=(30,),activation='relu'))
+model.add(Dropout(0.5))
+model.add(Dense(128,activation='relu'))
+model.add(Dropout(0.5))
+model.add(Dense(32,activation='relu'))
+model.add(Dropout(0.5))
+model.add(Dense(16,activation='relu'))
+model.add(Dropout(0.5))
+model.add(Dense(2,activation='relu'))
+model.compile(loss="categorical_crossentropy",optimizer="adam",metrics=["accuracy"])
 
 
 

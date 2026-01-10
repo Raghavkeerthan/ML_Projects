@@ -27,32 +27,12 @@ Y= DiabetesData.iloc[:,8]
 scaler=StandardScaler()
 X=scaler.fit_transform(X)
 Xtrain,Xtest,Ytrain,Ytest\
-    =train_test_split(X,Y,test_size=0.20,random_state=5)
+=train_test_split(X,Y,test_size=0.20,random_state=5)
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+lda=LinearDiscriminantAnalysis()
+lda.fit(Xtrain,Ytrain)
+Ypred=lda.predict(X)
 
 
 
