@@ -54,7 +54,7 @@ model.add(Dense(32,activation='relu'))
 model.add(Dropout(0.5))
 model.add(Dense(16,activation='relu'))
 model.add(Dropout(0.5))
-model.add(Dense(2,activation='relu'))
+model.add(Dense(2,activation='softmax'))
 model.compile(loss="categorical_crossentropy",optimizer="adam",metrics=["accuracy"])
 
 
